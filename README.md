@@ -1,50 +1,38 @@
-# 新澳门六合彩预测系统 V4.1｜直接导入版
+# 新澳门六合彩预测系统 V4.2｜Liquid Glass 版
 
-此 ZIP 已经修复为“项目文件直接在根目录”的结构。
+基于 Next.js 15、React 19、Tailwind CSS v4 与 [Liquid Glass UI](https://liquidglass.onemorethink.dev/) 重构。
 
-解压后应该直接看到：
+## 核心功能
+- 新澳门六合彩最近 100 期开奖展示与最多 160 期滚动回测上下文
+- **9 生肖** 10 套优化公式（原逻辑逐位保留）
+- **8 尾数** 10 套优化公式（原逻辑逐位保留）
+- **4 头数** 10 套优化公式（原逻辑逐位保留）
+- **5 半波** 10 套优化公式（新增：红/蓝/绿 × 单/双 = 6 半波，排除最低 1 个；按官网 `macaujc.com` 规则，`49` 号归入「绿单」共 9/49）
+- 20 / 30 / 50 / 100 期严格因果滚动回测（外层切片共享 + `validation` 起点记忆化缓存，较原版提速 **100×+**，且输出结果与原版逐位一致）
+- 3 维 / 4 维（可选启用半波）组合号码筛选与自动最优组合搜索（`Int8Array` 预计算向量）
+- 开奖前自动冻结预测、开奖后固定中 / 未中，兼容保留既有 `v5` 生肖/头/尾冻结记录，半波使用独立冻结键
+- 跨年期号修复：`/api/history` 按 UTC+8 日历识别年末跨年（平年 365 / 闰年 366 / 休市跨年）并支持 `fallbackByExpect` 跨年回退补历史；年度历史请求并发拉取
 
-```text
-app/
-package.json
-next.config.js
-README.md
+## 目录结构
+- `app/api/history/route.js`：开奖数据抓取、繁体归一化、波色/半波派生与跨年期号修复
+- `lib/marksix/`：独立计算的生肖、尾数、头数、半波、冻结存储、组合筛选与跨年工具模块
+- `components/liquid-glass/`：通过 `npx shadcn@4.24.1 add` 安装的 Liquid Glass 官方组件（保持原文件未修改）
+- `components/dashboard/`：仪表盘视图、表格、组合筛选与说明折叠组件
+- `tests/marksix.test.mjs`：波色/半波完备性、因果性、跨年期号与等价性测试
+
+## 本地开发与验证
+```bash
+npm install
+npm run dev
+npm test
+npm run build
 ```
 
-不要再把外层文件夹整体套一层上传。
-
-## 功能
-- 新澳门六合彩最近100期开奖
-- 最多160期回测上下文
-- 9生肖10套优化公式
-- 头数10套优化公式
-- 尾数10套优化公式
-- 20 / 30 / 50 / 100期滚动回测
-- 下一期开奖前自动冻结方案
-- 开奖后固定中 / 未中
-- 历史没有冻结记录时按“该期之前的数据”补建一次后永久锁定
-
-## API
-- 最新开奖：macaumarksix.com/api/macaujc2.com
-- 年度历史：history.macaumarksix.com/history/macaujc2/y/{year}
-- 按期号备用：history.macaumarksix.com/history/macaujc2/expect/{expect}
-
-## GitHub 上传
-把本 ZIP 解压后里面的所有内容上传到仓库根目录。
-
-## Vercel
-Framework Preset：Next.js
-Root Directory：留空 / 根目录
-Build Command：默认
-Install Command：默认
-
-部署成功后先访问：
-`/api/history`
-
-确认返回：
-`"ok": true`
+部署至 Vercel 时直接保持根目录（Root Directory 留空），部署后先访问 `/api/history` 确认返回 `"ok": true`。
 
 ## 冻结说明
-冻结使用浏览器 localStorage。
-同一浏览器刷新或第二天打开不会改变。
-清除站点数据 / 换浏览器 / 换电脑会失去本地冻结记录。
+- 既有 `v5` 生肖/头/尾冻结键：`macaujc-predict-macau-predict-freeze-v5-{expect}`
+- 新增半波独立冻结键：`macaujc-predict-halfwave-v1-{expect}`
+- 均存储在当前浏览器 `localStorage`；同一浏览器刷新不会改变，清除站点数据或更换设备会丢失本地冻结记录。
+
+> 说明：9 生肖、8 尾数、4 头数、5 半波历史滚动回测与自动组合搜索仅用于比较历史表现，不保证未来开奖结果；在 20–100 期样本上对大量组合寻优可能受短期随机波动影响。

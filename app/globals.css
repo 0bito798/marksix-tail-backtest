@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-deep: #eef3fb;
+  --stage-bg: linear-gradient(155deg, #f5f8ff 0%, #eaf2ff 48%, #f4f1ff 100%);
+  --grid-line: rgba(15, 23, 42, 0.055);
+  --panel-bg: rgba(255, 255, 255, 0.72);
+  --panel-bg-strong: rgba(248, 250, 255, 0.88);
+  --panel-border: rgba(15, 23, 42, 0.11);
+  --subpanel-border: rgba(15, 23, 42, 0.09);
+  --panel-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --table-head-bg: rgba(241, 245, 252, 0.96);
+  --table-head-border: rgba(15, 23, 42, 0.12);
+  --table-row-border: rgba(15, 23, 42, 0.07);
+  --table-hover-bg: rgba(14, 165, 233, 0.07);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.2);
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-deep: #050a16;
+  --stage-bg: linear-gradient(155deg, #040914 0%, #071327 48%, #060b18 100%);
+  --grid-line: rgba(148, 184, 232, 0.055);
+  --panel-bg: rgba(10, 20, 38, 0.72);
+  --panel-bg-strong: rgba(8, 17, 32, 0.88);
+  --panel-border: rgba(148, 184, 232, 0.16);
+  --subpanel-border: rgba(148, 184, 232, 0.14);
+  --panel-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  --table-head-bg: rgba(7, 15, 30, 0.96);
+  --table-head-border: rgba(148, 184, 232, 0.18);
+  --table-row-border: rgba(148, 184, 232, 0.1);
+  --table-hover-bg: rgba(56, 189, 248, 0.055);
+  --text-main: #edf3fc;
+  --text-muted: #98aecb;
+  --scrollbar-thumb: rgba(148, 184, 232, 0.24);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+.aurora-stage {
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--stage-bg);
+}
+
+/* Pure DOM colour discs & fine grid (no CSS blur filter, so WebGL2 glass snapshots bend real hues and lines). */
+.aurora-orb {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--panel-shadow);
+}
+
+.glass-subpanel {
+  background: var(--panel-bg-strong);
+  border: 1px solid var(--subpanel-border);
+  border-radius: 14px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 1280px;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--table-head-bg);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--table-head-border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--table-row-border);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.data-table tbody tr:hover td {
+  background: var(--table-hover-bg);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}

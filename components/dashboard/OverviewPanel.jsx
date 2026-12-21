@@ -102,29 +102,29 @@ export function OverviewPanel({
     : ''
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* Hero 展示区：两枚小型 GlassCard 悬浮于纯 DOM 彩色光晕之上，深浅色模式下均真实折射波色 */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
-        <GlassCard className="p-5 sm:p-6">
-          <div className="flex h-full flex-col justify-between gap-5">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+        <GlassCard className="p-4 sm:p-6">
+          <div className="flex h-full flex-col justify-between gap-4 sm:gap-5">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white">
                     第 {data?.nextExpect || '-'} 期 · 四维共识推荐
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                  <p className="mt-0.5 text-[11px] text-slate-600 sm:text-xs dark:text-slate-300">
                     {data?.nextExpectMeta?.rollover
                       ? '已自动识别跨年期号'
                       : '严格基于开奖前历史滚动验证与共识投票'}
                   </p>
                 </div>
-                <span className="text-xs text-slate-600 dark:text-slate-300 tabular-nums">
-                  已冻结 {frozenRecords.length}/100 期
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-slate-900/10 bg-white/55 px-2 py-0.5 text-[11px] text-slate-600 sm:border-0 sm:bg-transparent sm:px-0 sm:text-xs dark:border-white/12 dark:bg-black/25 dark:text-slate-300 sm:dark:bg-transparent tabular-nums">
+                  冻结 {frozenRecords.length}/100
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
                 <div className="rounded-2xl border border-slate-900/10 bg-white/55 p-3 dark:border-white/12 dark:bg-black/25">
                   <div className="mb-2 flex items-center justify-between gap-2 text-xs">
                     <button
@@ -134,13 +134,13 @@ export function OverviewPanel({
                     >
                       综合 9 生肖 →
                     </button>
-                    <span className="text-rose-600 dark:text-rose-300">
+                    <span className="whitespace-nowrap text-rose-600 dark:text-rose-300">
                       排 {excludedZodiacs.join('、') || '-'}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-9 gap-1 sm:flex sm:flex-wrap sm:gap-1.5">
                     {con.picks.map((z) => (
-                      <ZodiacChip key={z} z={z} />
+                      <ZodiacChip key={z} z={z} className="!min-w-0 w-full px-0 sm:w-auto sm:!min-w-[30px] sm:px-2" />
                     ))}
                   </div>
                 </div>
@@ -154,13 +154,13 @@ export function OverviewPanel({
                     >
                       综合 5 半波 →
                     </button>
-                    <span className="text-rose-600 dark:text-rose-300">
+                    <span className="whitespace-nowrap text-rose-600 dark:text-rose-300">
                       排 {getHalfWaveLabel(hwCon.exclude)}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap">
                     {hwCon.picks.map((hw) => (
-                      <HalfWaveChip key={hw} hw={hw} />
+                      <HalfWaveChip key={hw} hw={hw} className="!min-w-0 w-full px-1 sm:w-auto sm:!min-w-[48px] sm:px-2" />
                     ))}
                   </div>
                 </div>
@@ -174,13 +174,13 @@ export function OverviewPanel({
                     >
                       综合 8 尾数 →
                     </button>
-                    <span className="text-rose-600 dark:text-rose-300">
+                    <span className="whitespace-nowrap text-rose-600 dark:text-rose-300">
                       排 {tCon.exclude.map((t) => `${t}尾`).join('、')}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap">
                     {tCon.picks.map((t) => (
-                      <TailChip key={t} t={t} />
+                      <TailChip key={t} t={t} className="!min-w-0 w-full sm:w-auto sm:!min-w-[42px]" />
                     ))}
                   </div>
                 </div>
@@ -194,18 +194,18 @@ export function OverviewPanel({
                     >
                       综合 4 头数 →
                     </button>
-                    <span className="text-rose-600 dark:text-rose-300">排 {hCon.exclude}头</span>
+                    <span className="whitespace-nowrap text-rose-600 dark:text-rose-300">排 {hCon.exclude}头</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap">
                     {hCon.picks.map((h) => (
-                      <HeadChip key={h} h={h} />
+                      <HeadChip key={h} h={h} className="!min-w-0 w-full sm:w-auto sm:!min-w-[42px]" />
                     ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300">
                 <HugeiconsIcon icon={Copy01Icon} className="size-3.5" />
                 快捷复制下期共识
@@ -214,6 +214,7 @@ export function OverviewPanel({
                 aria-label="复制下期共识"
                 size="md"
                 material="clear"
+                className="w-full justify-between sm:w-auto [&_button]:flex-1 sm:[&_button]:flex-none"
               >
                 <GlassButtonGroupItem onClick={onCopyZodiac}>9肖</GlassButtonGroupItem>
                 <GlassButtonGroupSeparator />
@@ -227,35 +228,37 @@ export function OverviewPanel({
           </div>
         </GlassCard>
 
-        <GlassCard className="p-5 sm:p-6">
+        <GlassCard className="p-4 sm:p-6">
           <div className="flex h-full flex-col justify-between gap-4">
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">最新开奖</h2>
-                  <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 tabular-nums">
+                <div className="min-w-0">
+                  <h2 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white">最新开奖</h2>
+                  <p className="mt-0.5 text-[11px] text-slate-600 sm:text-xs dark:text-slate-300 tabular-nums">
                     {latest ? `第 ${latest.expect} 期 · ${latest.openTime}` : '等待开奖数据...'}
                   </p>
                 </div>
-                {latest && <HalfWaveChip hw={latestSpecialHalfWave} />}
+                {latest && <HalfWaveChip hw={latestSpecialHalfWave} className="shrink-0" />}
               </div>
 
               {latest ? (
-                <div className="flex flex-wrap items-start gap-2 pt-1">
+                <div className="flex items-start justify-between gap-1 pt-1 sm:justify-start sm:gap-2">
                   {latest.numbers.slice(0, 6).map((n, i) => (
                     <LotteryBall
                       key={`${latest.expect}-${i}`}
                       n={n}
                       z={latest.zodiac?.[i]}
                       wave={latest.wave?.[i]}
+                      responsive
                     />
                   ))}
-                  <span className="pt-2 text-lg font-light text-slate-500 dark:text-slate-400">+</span>
+                  <span className="pt-1.5 text-sm font-light text-slate-500 sm:pt-2 sm:text-lg dark:text-slate-400">+</span>
                   <LotteryBall
                     n={latest.specialNumber}
                     z={latest.specialZodiac}
                     wave={latestSpecialWave}
                     special
+                    responsive
                   />
                 </div>
               ) : (
@@ -264,7 +267,7 @@ export function OverviewPanel({
             </div>
 
             {latest && (
-              <div className="grid grid-cols-4 gap-2 rounded-2xl border border-slate-900/10 bg-white/55 p-3 text-center text-xs dark:border-white/12 dark:bg-black/25">
+              <div className="grid grid-cols-4 gap-1 rounded-2xl border border-slate-900/10 bg-white/55 px-2 py-2.5 text-center text-[11px] sm:gap-2 sm:p-3 sm:text-xs dark:border-white/12 dark:bg-black/25">
                 <div>
                   <div className="text-slate-500 dark:text-slate-400">特码</div>
                   <div className="mt-0.5 font-bold text-amber-600 dark:text-amber-300 tabular-nums">
@@ -275,13 +278,13 @@ export function OverviewPanel({
                   <div className="text-slate-500 dark:text-slate-400">生肖</div>
                   <div className="mt-0.5 font-bold text-slate-900 dark:text-white">{latest.specialZodiac || '-'}</div>
                 </div>
-                <div>
+                <div className="whitespace-nowrap">
                   <div className="text-slate-500 dark:text-slate-400">头 / 尾</div>
                   <div className="mt-0.5 font-bold text-slate-900 dark:text-white tabular-nums">
                     {getHead(latest.specialNumber)}头 / {getTail(latest.specialNumber)}尾
                   </div>
                 </div>
-                <div>
+                <div className="whitespace-nowrap">
                   <div className="text-slate-500 dark:text-slate-400">波色单双</div>
                   <div className="mt-0.5 font-bold text-slate-900 dark:text-white">
                     {WAVE_LABELS[latestSpecialWave]?.[0] || '-'}{latestSpecialParity === 'odd' ? '单' : '双'}
@@ -352,7 +355,7 @@ export function OverviewPanel({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-xs text-slate-600 dark:text-slate-300">
             {bestComboInfo ? (
               <span className="font-medium text-emerald-700 dark:text-emerald-300">
@@ -367,11 +370,11 @@ export function OverviewPanel({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
             <GlassButton
               size="lg"
               material="tinted"
-              className="bg-emerald-600 text-white"
+              className="w-full justify-center bg-emerald-600 text-white sm:w-auto"
               icon={<HugeiconsIcon icon={SparklesIcon} />}
               iconPosition="start"
               disabled={!frozenRecords.length}
@@ -382,7 +385,7 @@ export function OverviewPanel({
             <GlassButton
               size="lg"
               material="tinted"
-              className="bg-violet-600 text-white"
+              className="w-full justify-center bg-violet-600 text-white sm:w-auto"
               icon={<HugeiconsIcon icon={FilterIcon} />}
               iconPosition="start"
               disabled={!ranking.length || !tRanking.length || !hRanking.length || (includeHalfWave && !hwRanking.length)}
@@ -413,25 +416,25 @@ export function OverviewPanel({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {frozenRecords.slice(0, 20).map((record) => {
             const zHit = record.zodiac?.[0]?.hit
             const tHit = record.tail?.[0]?.hit
             const hHit = record.head?.[0]?.hit
             const hwHit = record.halfWave?.[0]?.hit
             return (
-              <div key={record.expect} className="glass-subpanel space-y-1.5 p-3 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <strong className="text-slate-900 dark:text-white tabular-nums">第 {record.expect} 期</strong>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {record.source === 'live' ? '开奖前冻结' : '历史补建'}
+              <div key={record.expect} className="glass-subpanel space-y-1.5 px-2.5 py-2.5 text-[11px] sm:p-3 sm:text-xs">
+                <div className="flex items-center justify-between gap-1">
+                  <strong className="whitespace-nowrap text-slate-900 dark:text-white tabular-nums">第{record.expect}期</strong>
+                  <span className="shrink-0 whitespace-nowrap text-[10px] text-slate-500 sm:text-[11px] dark:text-slate-400">
+                    {record.source === 'live' ? '开奖前' : '补建'}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-700 dark:text-slate-300">
-                  <span>肖1<b className={zHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{zHit ? '中' : '错'}</b></span>
-                  <span>尾1<b className={tHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{tHit ? '中' : '错'}</b></span>
-                  <span>头1<b className={hHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{hHit ? '中' : '错'}</b></span>
-                  <span>
+                <div className="grid grid-cols-4 gap-0.5 text-center text-slate-700 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:gap-y-1 sm:text-left dark:text-slate-300">
+                  <span className="whitespace-nowrap">肖1<b className={zHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{zHit ? '中' : '错'}</b></span>
+                  <span className="whitespace-nowrap">尾1<b className={tHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{tHit ? '中' : '错'}</b></span>
+                  <span className="whitespace-nowrap">头1<b className={hHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>{hHit ? '中' : '错'}</b></span>
+                  <span className="whitespace-nowrap">
                     波1
                     <b className={hwHit ? 'ml-0.5 text-emerald-600 dark:text-emerald-400' : 'ml-0.5 text-rose-600 dark:text-rose-400'}>
                       {typeof hwHit === 'boolean' ? (hwHit ? '中' : '错') : '-'}

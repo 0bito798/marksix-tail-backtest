@@ -454,16 +454,44 @@ export default function DashboardClient() {
       />
       <div aria-hidden className="aurora-grid" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] space-y-4 px-3 py-4 sm:px-5 sm:py-5">
-        {/* 顶栏：统一 40px 行高，已移除 V4.2 徽章，新增自动/浅色/深色切换 */}
-        <header className="glass-panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white">
-              新澳门六合彩
-            </h1>
-            <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              开奖 {data?.historyCount || 0}/100 · 回测 {data?.analysisHistoryCount || 0}/160 · 冻结 {frozenRecords.length}/100
-            </span>
+      <div className="relative z-10 mx-auto max-w-[1440px] space-y-3 px-3 py-3 sm:space-y-4 sm:px-5 sm:py-5">
+        {/* 顶栏：手机端规整两行（标题+图标操作 / 等宽标签），桌面端单行三栏 */}
+        <header className="glass-panel flex flex-col gap-3 px-3.5 py-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center justify-between gap-2 lg:justify-start lg:gap-3">
+            <div className="flex min-w-0 flex-col gap-0.5 lg:flex-row lg:items-center lg:gap-2.5">
+              <h1 className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg dark:text-white">
+                新澳门六合彩
+              </h1>
+              <span className="text-[11px] whitespace-nowrap text-slate-500 sm:text-xs dark:text-slate-400 tabular-nums">
+                开奖 {data?.historyCount || 0}/100 · 回测 {data?.analysisHistoryCount || 0}/160 · 冻结 {frozenRecords.length}/100
+              </span>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-2 lg:hidden">
+              <GlassButton
+                size="md"
+                material="clear"
+                aria-label={themeMeta.label}
+                title={themeMeta.label}
+                className={`w-10 !px-0 ${themeMeta.colorClass}`}
+                onClick={cycleThemeMode}
+              >
+                <HugeiconsIcon icon={themeMeta.icon} />
+              </GlassButton>
+
+              <GlassButton
+                size="md"
+                material="tinted"
+                aria-label={refreshing ? '刷新中' : '刷新数据'}
+                title={refreshing ? '刷新中' : '刷新数据'}
+                className="w-10 bg-sky-500 !px-0 text-white sm:w-auto sm:!px-4"
+                disabled={refreshing}
+                onClick={handleManualRefresh}
+              >
+                <HugeiconsIcon icon={Refresh01Icon} />
+                <span className="hidden sm:inline">{refreshing ? '刷新中' : '刷新数据'}</span>
+              </GlassButton>
+            </div>
           </div>
 
           <GlassTabs
@@ -472,9 +500,10 @@ export default function DashboardClient() {
             value={tab}
             onValueChange={setTab}
             options={TAB_OPTIONS}
+            className="w-full lg:w-auto [&_[role=radio]]:flex-1 [&_[role=radio]]:px-2 sm:[&_[role=radio]]:px-3.5 lg:[&_[role=radio]]:flex-none"
           />
 
-          <div className="flex items-center gap-2">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <GlassButton
               size="md"
               material="clear"

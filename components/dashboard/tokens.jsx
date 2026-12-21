@@ -7,25 +7,25 @@ import {
   getWave,
 } from '@/lib/marksix/constants'
 
-export function ZodiacChip({ z }) {
+export function ZodiacChip({ z, className = '' }) {
   return (
-    <span className="inline-flex h-7 min-w-[30px] items-center justify-center rounded-lg border border-emerald-600/30 bg-emerald-500/14 px-2 text-xs font-bold text-emerald-800 dark:border-emerald-300/40 dark:bg-emerald-500/20 dark:text-emerald-200">
+    <span className={`inline-flex h-7 min-w-[28px] items-center justify-center rounded-lg border border-emerald-600/30 bg-emerald-500/14 px-1.5 text-xs font-bold whitespace-nowrap text-emerald-800 sm:min-w-[30px] sm:px-2 dark:border-emerald-300/40 dark:bg-emerald-500/20 dark:text-emerald-200 ${className}`}>
       {z}
     </span>
   )
 }
 
-export function HeadChip({ h }) {
+export function HeadChip({ h, className = '' }) {
   return (
-    <span className="inline-flex h-7 min-w-[42px] items-center justify-center rounded-lg border border-sky-600/30 bg-sky-500/14 px-2 text-xs font-bold text-sky-800 dark:border-sky-300/40 dark:bg-sky-500/20 dark:text-sky-200">
+    <span className={`inline-flex h-7 min-w-[38px] items-center justify-center rounded-lg border border-sky-600/30 bg-sky-500/14 px-1.5 text-xs font-bold whitespace-nowrap text-sky-800 sm:min-w-[42px] sm:px-2 dark:border-sky-300/40 dark:bg-sky-500/20 dark:text-sky-200 ${className}`}>
       {h}头
     </span>
   )
 }
 
-export function TailChip({ t }) {
+export function TailChip({ t, className = '' }) {
   return (
-    <span className="inline-flex h-7 min-w-[42px] items-center justify-center rounded-lg border border-violet-600/30 bg-violet-500/14 px-2 text-xs font-bold text-violet-800 dark:border-violet-300/40 dark:bg-violet-500/20 dark:text-violet-200">
+    <span className={`inline-flex h-7 min-w-[38px] items-center justify-center rounded-lg border border-violet-600/30 bg-violet-500/14 px-1.5 text-xs font-bold whitespace-nowrap text-violet-800 sm:min-w-[42px] sm:px-2 dark:border-violet-300/40 dark:bg-violet-500/20 dark:text-violet-200 ${className}`}>
       {t}尾
     </span>
   )
@@ -40,10 +40,10 @@ const HALF_WAVE_STYLES = {
   greenEven: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:border-emerald-300/40 dark:bg-emerald-500/14 dark:text-emerald-200',
 }
 
-export function HalfWaveChip({ hw }) {
+export function HalfWaveChip({ hw, className = '' }) {
   const style = HALF_WAVE_STYLES[hw] || 'border-slate-400/40 bg-slate-500/15 text-slate-800 dark:border-white/20 dark:bg-white/10 dark:text-white'
   return (
-    <span className={`inline-flex h-7 min-w-[48px] items-center justify-center rounded-lg border px-2 text-xs font-bold ${style}`}>
+    <span className={`inline-flex h-7 min-w-[44px] items-center justify-center rounded-lg border px-1.5 text-xs font-bold whitespace-nowrap sm:min-w-[48px] sm:px-2 ${style} ${className}`}>
       {getHalfWaveLabel(hw)}
     </span>
   )
@@ -55,14 +55,18 @@ const BALL_WAVE_STYLE = {
   green: 'bg-gradient-to-br from-emerald-400 to-green-600 text-white ring-emerald-300/60',
 }
 
-export function LotteryBall({ n, z, wave, special = false, compact = false }) {
+export function LotteryBall({ n, z, wave, special = false, compact = false, responsive = false }) {
   const resolvedWave = wave || getWave(n)
   const palette = BALL_WAVE_STYLE[resolvedWave] || 'bg-slate-200 text-slate-900 ring-white/40'
-  const sizeClass = compact ? 'size-8 text-xs' : 'size-10 text-sm'
+  const sizeClass = compact
+    ? 'size-8 text-xs'
+    : responsive
+      ? 'size-8 text-xs sm:size-10 sm:text-sm'
+      : 'size-10 text-sm'
   const ringClass = special ? 'ring-2 ring-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.45)]' : 'ring-1'
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex shrink-0 flex-col items-center">
       <span className={`flex items-center justify-center rounded-full font-black tabular-nums ${sizeClass} ${palette} ${ringClass}`}>
         {String(n).padStart(2, '0')}
       </span>

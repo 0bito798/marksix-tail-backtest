@@ -107,7 +107,7 @@ export function StrategyTable({
         <GlassButton
           size="md"
           material="tinted"
-          className={meta.accentClass}
+          className={`w-full justify-center sm:w-auto ${meta.accentClass}`}
           onClick={onCopy}
         >
           {meta.copyLabel}
@@ -115,6 +115,7 @@ export function StrategyTable({
       </div>
 
       <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{meta.subtitle}</p>
+      <p className="text-[11px] text-slate-500 sm:hidden dark:text-slate-400">← 左右滑动表格查看完整滚动与冻结指标 →</p>
 
       <div className="scroll-thin overflow-x-auto rounded-xl border border-slate-900/10 dark:border-white/10">
         <table className="data-table">
@@ -156,7 +157,7 @@ export function StrategyTable({
                     {s.label && <div className="font-semibold text-sky-700 dark:text-sky-300">{s.label}</div>}
                     <div className="text-xs text-slate-500 dark:text-slate-400">{s.desc}</div>
                   </td>
-                  <td className="min-w-[200px]">
+                  <td className="min-w-[230px]">
                     <div className="flex flex-wrap gap-1.5">
                       {renderPickChips(type, s.picks || [])}
                     </div>

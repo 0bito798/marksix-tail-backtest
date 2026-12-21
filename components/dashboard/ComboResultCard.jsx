@@ -56,7 +56,7 @@ export function ComboResultCard({
         <GlassButton
           size="md"
           material="tinted"
-          className="bg-amber-500 text-slate-950"
+          className="w-full justify-center bg-amber-500 text-slate-950 sm:w-auto"
           disabled={!filterResult.rows.length}
           onClick={onCopyNumbers}
         >
@@ -104,17 +104,17 @@ export function ComboResultCard({
       </div>
 
       {filterResult.rows.length ? (
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8">
+        <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-5 sm:gap-2 md:grid-cols-7 lg:grid-cols-8">
           {filterResult.rows.map((row) => (
             <div
               key={row.number}
-              className="glass-subpanel flex flex-col items-center gap-1.5 px-2 py-2.5 text-center"
+              className="glass-subpanel flex flex-col items-center gap-1 px-1.5 py-2 text-center sm:gap-1.5 sm:px-2 sm:py-2.5"
             >
               <LotteryBall n={row.number} wave={row.wave || getWave(row.number)} compact />
-              <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">
-                {row.zodiac} · {row.head}头 · {row.tail}尾
+              <span className="text-[10px] leading-tight font-medium text-slate-700 sm:text-[11px] dark:text-slate-300">
+                {row.zodiac}·{row.head}头·{row.tail}尾
               </span>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] text-slate-500 sm:text-[11px] dark:text-slate-400">
                 {row.halfWaveLabel}
               </span>
             </div>
